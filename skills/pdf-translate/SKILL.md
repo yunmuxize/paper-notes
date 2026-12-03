@@ -151,7 +151,7 @@ EOF
 
 注意：
 - 长文档可一次传几十页（SR-SWA 支持百页级 one-shot，跨页表格不断裂）；密集页 token 上限约 800/页，按需分批
-- 翻译 key 是 `$PCL_YRZ_API_KEY`（bashrc），不要用旧名 `PCL_YRZ_API_KEY`
+- 翻译 key 是 `$PCL_YRZ_API_KEY`（bashrc），不要用旧名 `XGR_ALL_API_KEY` / `PCL_API_KEY`
 - 输出含 `<BLOCK>类型[bbox]<FORK>` 元数据，可按 bbox 回 PDF 裁图
 
 ### Step 4: Verify Quality
