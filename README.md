@@ -52,3 +52,21 @@ Paper/
 
 - `babeldoc-translate.sh` — 位于根目录的通用翻译脚本（pdf-translate skill 的 WRAPPER 常量引用此路径，**勿移动**）
 - `paper-notes.sh` — 图片提取 + 笔记生成脚本（skill 的 NOTES_SCRIPT 常量引用此路径，**勿移动**）
+- `run-translate.sh` — pdf2zh_next 通用翻译 runner（pdf-translate skill 的 openai lane；用法 `run-translate.sh <pdf> <outdir> [qps] [pages]`，依赖 `PCL_YRZ_API_KEY`）
+
+## pdf-translate skill（`skills/pdf-translate/`）
+
+自定义 opencode skill 本体，随本仓库分发，供各机器同步安装：
+
+- `skills/pdf-translate/SKILL.md` — 学术 PDF 工具箱（双栏翻译 / MinerU 提图 / 笔记生成）
+- `skills/pdf-translate/run-translate.sh` — openai lane 翻译 runner（与根目录同名脚本保持一致）
+
+**各机器安装方式**（skill 本体软链到 opencode 技能目录，脚本走仓库内路径）：
+
+```bash
+git clone https://github.com/yunmuxize/paper-notes.git ~/Paper   # 已有则 git pull
+mkdir -p ~/.config/opencode/skills/pdf-translate
+ln -sfn ~/Paper/skills/pdf-translate/SKILL.md ~/.config/opencode/skills/pdf-translate/SKILL.md
+# 依赖：uv tool install --python 3.12 pdf2zh-next + 'bitstring<5' pin；MinerU 见 SKILL.md 安装节
+# 密钥：~/.bashrc export PCL_YRZ_API_KEY=<PCL 网关密钥>
+```
