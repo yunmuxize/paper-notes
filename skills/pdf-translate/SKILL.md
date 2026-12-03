@@ -25,6 +25,7 @@ Academic PDF toolkit with three capabilities:
 - **MODEL** — `DeepSeek-V4.1-Flash-1017` (3s/段，无 reasoning；GLM-5.2 慢 5 倍因强制 reasoning 不可关闭)
 - **API_KEY** — `$PCL_YRZ_API_KEY` environment variable
 - **JSON_MODE** — `--openai-enable-json-mode` 强制结构化输出，避免解析错误
+- **BIG_DOWNLOADS** — torch/模型等大文件走 mihomo「良心云」订阅（控制 API `127.0.0.1:9097`），完成后切回 PPVPN
 - **WRAPPER** — `~/Paper/babeldoc-translate.sh`（翻译封装脚本）
 - **NOTES_SCRIPT** — `~/Paper/paper-notes.sh`（图片提取+笔记生成脚本）
 
@@ -33,7 +34,7 @@ Academic PDF toolkit with three capabilities:
 Before first use each session, verify:
 ```bash
 command -v pdf2zh_next >/dev/null && echo "pdf2zh OK" || echo "MISSING: uv tool install --python 3.12 pdf2zh-next"
-[ -x ~/.mineru/bin/mineru ] && echo "mineru OK" || echo "MISSING: see install.sh for MinerU"
+[ -x ~/.mineru/bin/mineru ] && echo "mineru OK" || echo "mineru 未装（可选：提图默认走 Step 6 Option B 的 PyMuPDF，不要为此默认下载数 GB 模型）"
 [ -n "$PCL_YRZ_API_KEY" ] && echo "KEY OK" || echo "MISSING: PCL_YRZ_API_KEY"
 [ -d ~/unlimited-ocr2/env ] && [ -f ~/unlimited-ocr2/model/config.json ] && echo "OCR2 OK" || echo "OCR2 MISSING (仅扫描件 lane 需要)"
 ```
@@ -43,7 +44,11 @@ If `bitstring` import fails (cannot import name 'BitStream'), pin it:
 VIRTUAL_ENV=~/.local/share/uv/tools/pdf2zh-next uv pip install 'bitstring<5'
 ```
 
-## MinerU v4 Installation (if missing)
+## MinerU v4 Installation (optional — only for precise layout figures)
+
+> **MinerU 是可选项**：翻译主链路（Step 3）完全不需要它；提图默认用 Step 6 Option B 的 PyMuPDF（零下载）。
+> 只有需要精确 bbox 版面块时才装，且 **torch 必须 cu128**（`--index-url https://download.pytorch.org/whl/cu128`；PyPI 默认 cu130 在驱动 12080 上不可用）。
+> 大文件下载（torch/模型）走 mihomo「良心云」订阅，下完把 `🚀 节点选择` 切回 PPVPN。
 
 > **MinerU v4 CLI 已重构**（2026-10 实测验证）：旧版 `-p/-o/-b` 全局参数已废弃，改为 `parse`/`read`/`list`/`show`/`server` 子命令。首次使用必须 `mineru server start`。
 
